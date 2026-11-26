@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alimentos y Bebidas — Lo básico | Your Mexican Friend</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyan:#25d9ff;--magenta:#ff2bbf;
+  --bg1:#070019;--bg2:#160033;--text:#f0f0ff;--muted:#a8abce;--muted2:#7a7daa;
+  --good:#22c55e;--bad:#ef4444;--a1:#34d399;
+  --font:'DM Sans',system-ui,sans-serif;--display:'Syne',system-ui,sans-serif;
+  --shadow:0 20px 40px rgba(0,0,0,.4),0 0 28px rgba(37,217,255,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:radial-gradient(ellipse at 20% 10%,rgba(167,139,250,.12),transparent 35%),radial-gradient(ellipse at 80% 15%,rgba(34,211,153,.07),transparent 35%),linear-gradient(155deg,var(--bg1),var(--bg2));color:var(--text);min-height:100vh}
+.app{width:min(960px,96%);margin:14px auto 60px;display:flex;flex-direction:column;gap:14px}
+.hero{border-radius:22px;padding:24px 26px;background:linear-gradient(130deg,#0a0022,#1c0050 55%,#0c002e);border:1px solid rgba(255,255,255,.09);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.hero-in{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-box{width:52px;height:52px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#0c0030,#280060);border:2px solid rgba(37,217,255,.28);font-family:var(--display);font-size:.85rem;font-weight:900;color:var(--magenta)}
+.hero h1{font-family:var(--display);font-size:clamp(1.25rem,3.4vw,2rem);font-weight:900;background:linear-gradient(90deg,var(--a1),#fff 45%,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15}
+.hero p{color:var(--muted);font-size:.9rem;margin-top:6px;line-height:1.55}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 11px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.badge.lv{color:var(--a1);border-color:rgba(52,211,153,.35)}
+.tabs-wrap{background:linear-gradient(180deg,rgba(18,4,42,.97),rgba(24,10,52,.97));border:1px solid rgba(37,217,255,.13);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.tabs-bar{display:flex;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.07);scrollbar-width:none}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;border:0;background:transparent;color:var(--muted2);font-family:var(--font);font-size:.85rem;font-weight:700;padding:14px 18px;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+.tab-btn.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.tab-panel{display:none;padding:22px 22px 26px}.tab-panel.visible{display:block}
+.group-title{font-family:var(--display);font-weight:900;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--cyan);margin:6px 0 10px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:22px}
+.vocab-card{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.vocab-card:active{transform:scale(.98)}
+.vocab-card:hover{border-color:rgba(37,217,255,.25)}
+.vocab-emoji{font-size:1.9rem;width:44px;text-align:center;flex-shrink:0}
+.vocab-es{font-family:var(--display);font-weight:900;font-size:.98rem}
+.vocab-en{font-size:.8rem;color:var(--muted);margin-top:2px}
+.vocab-note{font-size:.74rem;color:var(--muted2);font-style:italic;margin-top:3px;line-height:1.35}
+.spk{margin-left:auto;color:var(--cyan);opacity:.7;flex-shrink:0}
+.tip{background:rgba(37,217,255,.05);border:1px solid rgba(37,217,255,.18);border-radius:12px;padding:12px 15px;margin-bottom:18px;font-size:.88rem;color:var(--muted);line-height:1.6}
+.tip strong{color:var(--text)}
+.ex-card{background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.07);border-radius:14px;padding:18px 18px 20px}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ex-title{font-family:var(--display);font-size:.8rem;font-weight:900;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em}
+.score{background:rgba(167,139,250,.15);color:#d6ccff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700}
+.progress{height:6px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--cyan));transition:width .3s}
+.prompt{font-family:var(--display);font-weight:900;font-size:clamp(1.15rem,3.6vw,1.6rem);text-align:center;margin:6px 0 4px}
+.prompt-sub{text-align:center;color:var(--muted);font-size:.86rem;margin-bottom:18px}
+.big-emoji{font-size:3rem;text-align:center;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.opt{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;color:var(--text);font:600 .95rem var(--font);cursor:pointer;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--cyan)}
+.opt.ok{background:rgba(34,197,94,.16);border-color:var(--good)}
+.opt.no{background:rgba(239,68,68,.14);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.feedback{min-height:24px;text-align:center;margin-top:14px;font-weight:700;font-size:.92rem}
+.feedback.ok{color:var(--good)}.feedback.no{color:#fca5a5}
+.btn{border:0;border-radius:12px;padding:12px 20px;font:800 .92rem var(--font);cursor:pointer;background:linear-gradient(90deg,var(--magenta),#9b5cff);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--text)}
+.btn-row{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.play{display:flex;margin:4px auto 18px;width:84px;height:84px;border-radius:50%;border:2px solid rgba(37,217,255,.4);background:rgba(37,217,255,.08);color:var(--cyan);align-items:center;justify-content:center;cursor:pointer}
+.play svg{width:34px;height:34px}
+.dlg{display:flex;flex-direction:column;gap:10px}
+.line{display:flex;gap:10px;align-items:flex-start}
+.who{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.8rem;background:rgba(255,255,255,.08)}
+.bubble{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 13px;font-size:.95rem;line-height:1.6}
+.gap{display:inline-block;min-width:90px;border-bottom:2px dashed var(--cyan);text-align:center;color:var(--cyan);font-weight:800;padding:0 4px}
+.gap.ok{color:var(--good);border-color:var(--good)}
+.gap.no{color:#fca5a5;border-color:var(--bad)}
+.end{text-align:center;padding:10px 0}
+.end .big{font-family:var(--display);font-size:2.4rem;font-weight:900}
+.end p{color:var(--muted);margin-top:6px}
+.hidden{display:none!important}
+.foot{text-align:center;color:var(--muted2);font-size:.75rem}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero"><div class="hero-in">
+    <div class="hero-top">
+      <div class="logo-box">YMF</div>
+      <div><h1>Alimentos y Bebidas — Lo básico</h1><p>Basic food and drinks vocabulary, the Mexican way, plus the phrases you need to order at a restaurant.</p></div>
+    </div>
+    <div class="badges"><span class="badge lv">A1 · Beginner</span><span class="badge">Vocabulary</span><span class="badge">🇲🇽 Mexican Spanish</span><span class="badge">🔊 Tap to listen</span></div>
+  </div></header>
+
+  <div class="tabs-wrap">
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="learn">📚 Learn</button>
+      <button class="tab-btn" data-tab="quiz">✅ Quiz</button>
+      <button class="tab-btn" data-tab="listen">🎧 Listen</button>
+      <button class="tab-btn" data-tab="dialog">💬 Dialogue</button>
+    </div>
+
+    <section class="tab-panel visible" id="tab-learn">
+      <div class="tip"><strong>Tap any card to hear it.</strong> In Mexico <strong>la comida</strong> is also the main meal of the day (around 2–4 pm), and tomatoes are called <strong>jitomates</strong>.</div>
+      <div id="vocab"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-quiz">
+      <div class="ex-card" id="quiz"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-listen">
+      <div class="ex-card" id="listen"></div>
+    </section>
+
+    <section class="tab-panel" id="tab-dialog">
+      <div class="ex-card" id="dialog"></div>
+    </section>
+  </div>
+  <p class="foot">Your Mexican Friend · yourmexicanfriend.com</p>
+</div>
+
+<script>
+const DATA = {"groups": [{"title": "Bebidas · Drinks", "words": [{"emoji": "💧", "es": "El agua", "en": "Water"}, {"emoji": "☕", "es": "El café", "en": "Coffee"}, {"emoji": "🍵", "es": "El té", "en": "Tea"}, {"emoji": "🥛", "es": "La leche", "en": "Milk"}, {"emoji": "🧃", "es": "El jugo", "en": "Juice"}, {"emoji": "🥤", "es": "El refresco", "en": "Soda / Soft drink"}, {"emoji": "🍺", "es": "La cerveza", "en": "Beer"}, {"emoji": "🌺", "es": "El agua de jamaica", "en": "Hibiscus water", "note": "A classic Mexican agua fresca"}]}, {"title": "Comida · Food", "words": [{"emoji": "🍞", "es": "El pan", "en": "Bread"}, {"emoji": "🫓", "es": "La tortilla", "en": "Tortilla", "note": "Corn or flour"}, {"emoji": "🥚", "es": "El huevo", "en": "Egg"}, {"emoji": "🧀", "es": "El queso", "en": "Cheese"}, {"emoji": "🫘", "es": "Los frijoles", "en": "Beans"}, {"emoji": "🍚", "es": "El arroz", "en": "Rice"}, {"emoji": "🍗", "es": "El pollo", "en": "Chicken"}, {"emoji": "🥩", "es": "La carne", "en": "Meat / Beef"}, {"emoji": "🐟", "es": "El pescado", "en": "Fish"}, {"emoji": "🍲", "es": "La sopa", "en": "Soup"}, {"emoji": "🌮", "es": "Los tacos", "en": "Tacos"}]}, {"title": "Frutas y verduras · Fruits & vegetables", "words": [{"emoji": "🍎", "es": "La manzana", "en": "Apple"}, {"emoji": "🍌", "es": "El plátano", "en": "Banana"}, {"emoji": "🥑", "es": "El aguacate", "en": "Avocado"}, {"emoji": "🍅", "es": "El jitomate", "en": "Tomato", "note": "In most of Mexico; 'tomate' is often the green one"}, {"emoji": "🌶️", "es": "El chile", "en": "Chili pepper"}, {"emoji": "🧅", "es": "La cebolla", "en": "Onion"}]}, {"title": "Comidas del día · Meals", "words": [{"emoji": "🍳", "es": "El desayuno", "en": "Breakfast"}, {"emoji": "🍽️", "es": "La comida", "en": "Lunch / Main meal", "note": "Around 2–4 pm"}, {"emoji": "🌙", "es": "La cena", "en": "Dinner"}]}, {"title": "En el restaurante · At the restaurant", "words": [{"emoji": "🙋", "es": "¿Me da…?", "en": "Can I have…?", "note": "The most common way to order in Mexico"}, {"emoji": "😋", "es": "Quiero…", "en": "I want…"}, {"emoji": "😩", "es": "Tengo hambre", "en": "I'm hungry"}, {"emoji": "🥵", "es": "Tengo sed", "en": "I'm thirsty"}, {"emoji": "🤤", "es": "¡Está muy rico!", "en": "It's delicious!"}, {"emoji": "🧾", "es": "La cuenta, por favor", "en": "The check, please"}]}], "dialog": {"title": "Dialogue · At a taquería", "intro": "Leo orders lunch at a taquería. Complete the conversation.", "lines": [{"who": "M", "text": "Buenas tardes. ¿Qué le sirvo?"}, {"who": "L", "text": "Buenas tardes. ¿Me ___ tres tacos de pollo, por favor?"}, {"who": "M", "text": "Claro. ¿Con cebolla y ___?"}, {"who": "L", "text": "Sí, pero poco chile, por favor."}, {"who": "M", "text": "¿Y de tomar?"}, {"who": "L", "text": "Un agua de ___, por favor. Tengo mucha ___."}, {"who": "M", "text": "Aquí tiene. ¡Buen provecho!"}, {"who": "L", "text": "¡Mmm, está muy ___!"}, {"who": "L", "text": "La ___, por favor."}], "gaps": [{"answer": "da", "options": ["da", "tengo", "quiero"]}, {"answer": "chile", "options": ["chile", "leche", "café"]}, {"answer": "jamaica", "options": ["jamaica", "pollo", "pan"]}, {"answer": "sed", "options": ["sed", "hambre", "comida"]}, {"answer": "rico", "options": ["rico", "sed", "cena"]}, {"answer": "cuenta", "options": ["cuenta", "carne", "cena"]}]}};
+
+/* ---------- audio ---------- */
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[¿?¡!]/g,''));
+  u.lang = 'es-MX'; u.rate = .85;
+  const v = speechSynthesis.getVoices().find(v=>v.lang==='es-MX') || speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = ()=>{};
+
+const SPK = '<svg class="spk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const ALL = DATA.groups.flatMap(g=>g.words);
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('visible',p.id==='tab-'+b.dataset.tab));
+  if(window.speechSynthesis) speechSynthesis.cancel();
+});
+
+/* ---------- learn ---------- */
+document.getElementById('vocab').innerHTML = DATA.groups.map(g=>`
+  <h2 class="group-title">${esc(g.title)}</h2>
+  <div class="vocab-grid">${g.words.map(w=>`
+    <button class="vocab-card" data-say="${esc(w.es)}" aria-label="Listen: ${esc(w.es)}">
+      <span class="vocab-emoji" aria-hidden="true">${w.emoji}</span>
+      <span><span class="vocab-es">${esc(w.es)}</span><span class="vocab-en" style="display:block">${esc(w.en)}</span>${w.note?`<span class="vocab-note" style="display:block">${esc(w.note)}</span>`:''}</span>
+      ${SPK}
+    </button>`).join('')}</div>`).join('');
+document.getElementById('vocab').addEventListener('click',e=>{const c=e.target.closest('[data-say]'); if(c) speak(c.dataset.say);});
+
+/* ---------- generic multiple-choice runner ---------- */
+function runner(rootId, title, makeQuestions, renderPrompt){
+  const root = document.getElementById(rootId);
+  let qs, i, score;
+  function start(){ qs = makeQuestions(); i = 0; score = 0; show(); }
+  function show(){
+    if(i>=qs.length){
+      const pct = Math.round(score/qs.length*100);
+      root.innerHTML = `<div class="end"><div class="big">${score}/${qs.length}</div>
+        <p>${pct>=90?'¡Excelente! 🎉':pct>=70?'¡Muy bien! 💪':'¡Sigue practicando! 🙌'}</p>
+        <div class="btn-row"><button class="btn" id="${rootId}-again">Try again</button></div></div>`;
+      document.getElementById(rootId+'-again').onclick = start; return;
+    }
+    const q = qs[i];
+    root.innerHTML = `<div class="ex-head"><span class="ex-title">${title}</span><span class="score">${i+1} / ${qs.length} · ✓ ${score}</span></div>
+      <div class="progress"><i style="width:${i/qs.length*100}%"></i></div>
+      ${renderPrompt(q)}
+      <div class="opts">${q.options.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div>
+      <div class="btn-row hidden"><button class="btn">Next →</button></div>`;
+    const play = root.querySelector('[data-play]');
+    if(play){ play.onclick = ()=>speak(q.audio); setTimeout(()=>speak(q.audio),250); }
+    root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const ok = b.dataset.v===q.answer;
+      if(ok) score++;
+      root.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.v===q.answer) x.classList.add('ok'); });
+      if(!ok) b.classList.add('no');
+      const fb = root.querySelector('.feedback');
+      fb.className = 'feedback '+(ok?'ok':'no');
+      fb.textContent = ok ? '¡Correcto! ✓' : 'Correct answer: '+q.answer;
+      if(q.say) speak(q.say);
+      root.querySelector('.btn-row').classList.remove('hidden');
+      root.querySelector('.btn-row .btn').onclick = ()=>{ i++; show(); };
+    });
+  }
+  start();
+}
+
+/* quiz: mixes ES→EN and EN→ES */
+runner('quiz','Quiz · What does it mean?', ()=>shuffle(ALL).slice(0,10).map((w,k)=>{
+  const toEn = k%2===0;
+  const pool = shuffle(ALL.filter(x=>x!==w)).slice(0,3);
+  return toEn
+    ? {dir:'es', w, answer:w.en, options:shuffle([w.en,...pool.map(x=>x.en)]), say:w.es}
+    : {dir:'en', w, answer:w.es, options:shuffle([w.es,...pool.map(x=>x.es)]), say:w.es};
+}), q=>`<div class="big-emoji" aria-hidden="true">${q.w.emoji}</div>
+  <div class="prompt">${esc(q.dir==='es'?q.w.es:q.w.en)}</div>
+  <div class="prompt-sub">${q.dir==='es'?'Choose the meaning in English':'How do you say it in Spanish?'}</div>`);
+
+/* listen */
+runner('listen','Listen · What did you hear?', ()=>shuffle(ALL).slice(0,8).map(w=>{
+  const pool = shuffle(ALL.filter(x=>x!==w)).slice(0,3);
+  return {w, audio:w.es, answer:w.es, options:shuffle([w.es,...pool.map(x=>x.es)])};
+}), q=>`<button class="play" data-play aria-label="Play audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+  <div class="prompt-sub">Tap the button to listen again</div>`);
+
+/* dialogue: fill the gaps in order */
+(function(){
+  const root = document.getElementById('dialog');
+  const D = DATA.dialog;
+  let step, score;
+  function start(){ step = 0; score = 0; render(); }
+  function render(){
+    let gapN = 0;
+    const lines = D.lines.map(l=>`<div class="line"><span class="who">${esc(l.who)}</span><div class="bubble">${
+      esc(l.text).replace(/___/g,()=>{ const g=D.gaps[gapN]; const n=gapN++;
+        if(n<step) return `<span class="gap ${g.got?'ok':'no'}">${esc(g.answer)}</span>`;
+        if(n===step) return `<span class="gap">?</span>`;
+        return `<span class="gap">&nbsp;</span>`; })
+    }</div></div>`).join('');
+    const done = step>=D.gaps.length;
+    root.innerHTML = `<div class="ex-head"><span class="ex-title">${esc(D.title)}</span><span class="score">✓ ${score} / ${D.gaps.length}</span></div>
+      <div class="tip" style="margin-bottom:14px">${D.intro}</div>
+      <div class="dlg">${lines}</div>
+      ${done ? `<div class="end"><div class="big">${score}/${D.gaps.length}</div><p>${score===D.gaps.length?'¡Perfecto! 🎉':'¡Bien! Try again to get them all.'}</p>
+        <div class="btn-row"><button class="btn ghost" id="dlg-listen">🔊 Listen to the dialogue</button><button class="btn" id="dlg-again">Try again</button></div></div>`
+      : `<p class="prompt-sub" style="margin:16px 0 10px">Choose the word for the <strong style="color:var(--cyan)">?</strong></p>
+         <div class="opts">${shuffle(D.gaps[step].options).map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+         <div class="feedback" aria-live="polite"></div>`}`;
+    if(done){
+      document.getElementById('dlg-again').onclick = start;
+      document.getElementById('dlg-listen').onclick = ()=>{ let k=0; const full = D.lines.map(l=>l.text.replace(/___/g,()=>D.gaps[k++].answer)).join('. '); speak(full); };
+      return;
+    }
+    root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const g = D.gaps[step]; g.got = b.dataset.v===g.answer;
+      if(g.got) score++;
+      root.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x.dataset.v===g.answer) x.classList.add('ok'); });
+      if(!g.got) b.classList.add('no');
+      const fb = root.querySelector('.feedback');
+      fb.className = 'feedback '+(g.got?'ok':'no');
+      fb.textContent = g.got ? '¡Correcto! ✓' : 'It\'s: '+g.answer;
+      setTimeout(()=>{ step++; render(); }, 900);
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

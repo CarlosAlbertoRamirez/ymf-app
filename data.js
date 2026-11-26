@@ -86,6 +86,22 @@ const EXERCISES = [
   "local": "ejercicios/vocabulario-mexicano-bien/index.html"
  },
  {
+  "id": "alimentos-bebida",
+  "name": "Alimentos y Bebidas — Lo básico",
+  "level": "A1",
+  "cat": "Vocabulary",
+  "url": "https://app.yourmexicanfriend.com/ejercicios/alimentos-bebidas-basico/",
+  "local": "ejercicios/alimentos-bebidas-basico/index.html"
+ },
+ {
+  "id": "espa-ol-b-sico-p",
+  "name": "Español Básico — Primeras palabras",
+  "level": "A1",
+  "cat": "Vocabulary",
+  "url": "https://app.yourmexicanfriend.com/ejercicios/espanol-primeras-palabras/",
+  "local": "ejercicios/espanol-primeras-palabras/index.html"
+ },
+ {
   "id": "saludos-b-sicos",
   "name": "Saludos y Presentaciones",
   "level": "A1",
